@@ -1,0 +1,176 @@
+@font-face {
+  font-family: "CangjiGuomiaohei";
+  src: url("./assets/fonts/cangji-gaodeguomiaohhei.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #2d2926;
+  --muted: #756e69;
+  --line: rgba(45, 41, 38, 0.3);
+  --panel: rgba(255, 255, 255, 0.92);
+  --warning: #a03f28;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input { font: inherit; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+}
+
+#curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.panel-toggle,
+.control-panel {
+  position: absolute;
+  right: 20px;
+  z-index: 10;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  box-shadow: 0 12px 32px rgba(45, 41, 38, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.panel-toggle {
+  top: 20px;
+  min-width: 72px;
+  min-height: 34px;
+  padding: 8px 13px;
+  color: var(--ink);
+  cursor: pointer;
+  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.control-panel {
+  top: 62px;
+  width: 268px;
+  padding: 16px;
+}
+
+.control-panel[hidden] { display: none; }
+
+.copy-controls {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.copy-controls h2 {
+  margin: 0 0 10px;
+  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.metrics span {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.metrics output {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.copy-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.primary-action,
+.secondary-action,
+.reset-action {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  cursor: pointer;
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.primary-action { color: white; background: var(--ink); }
+.secondary-action,
+.reset-action { color: var(--ink); background: transparent; }
+.reset-action { width: 100%; }
+
+.copy-status {
+  min-height: 28px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.copy-status.warning { color: var(--warning); }
+
+.range-control {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.range-control span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.range-control input {
+  width: 100%;
+  accent-color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .panel-toggle { top: 12px; right: 12px; }
+  .control-panel { top: 54px; right: 12px; width: min(268px, calc(100vw - 24px)); }
+}

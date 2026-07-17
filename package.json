@@ -1,0 +1,12 @@
+{
+  "name": "text-interaction-curtain",
+  "version": "1.0.0",
+  "private": false,
+  "description": "文字交互幕帘：可导入文稿的全屏竖排 Canvas 交互实验。",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/layout.test.mjs",
+    "check": "node tests/smoke.test.mjs && node tests/layout.test.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="文字交互幕帘：可导入文稿的全屏竖排文字物理交互。">
+  <title>文字交互幕帘</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas id="curtain" aria-label="可交互的竖排文字幕帘"></canvas>
+
+    <button class="panel-toggle" id="panelToggle" type="button" aria-expanded="false" aria-controls="controlPanel">控制台</button>
+
+    <aside class="control-panel" id="controlPanel" hidden>
+      <section class="copy-controls" aria-labelledby="copyHeading">
+        <h2 id="copyHeading">文稿</h2>
+        <div class="metrics">
+          <span>当前字符 <output id="characterCount">0</output></span>
+          <span>本屏上限 <output id="capacityCount">0</output></span>
+        </div>
+        <div class="copy-actions">
+          <button class="primary-action" id="importButton" type="button">↑ 导入文稿</button>
+          <button class="secondary-action" id="restoreButton" type="button">恢复默认</button>
+          <input class="visually-hidden" id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown">
+        </div>
+        <p class="copy-status" id="copyStatus" aria-live="polite">支持 UTF-8 TXT / MD，空格与换行不计。</p>
+      </section>
+
+      <label class="range-control" for="strengthInput">
+        <span>力度 <output id="strengthValue">72</output></span>
+        <input id="strengthInput" type="range" min="20" max="110" value="72">
+      </label>
+      <label class="range-control" for="reachInput">
+        <span>范围 <output id="reachValue">58</output></span>
+        <input id="reachInput" type="range" min="24" max="120" value="58">
+      </label>
+      <label class="range-control" for="inertiaInput">
+        <span>惯性 <output id="inertiaValue">97</output></span>
+        <input id="inertiaInput" type="range" min="86" max="99" value="97">
+      </label>
+
+      <button class="reset-action" id="resetButton" type="button">重置幕帘</button>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
